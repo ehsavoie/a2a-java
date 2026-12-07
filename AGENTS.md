@@ -61,6 +61,7 @@ mvn clean install
 - Import statements are sorted
 - Remove any unused import statements
 - Do not use "star" imports (eg `import java.util.*`)
+- Do not use `var` for local variable type inference: always declare explicit types
 - Use Java `record` for immutable data types
 - Use `@Nullable` (from org.jspecify.annotations) for optional fields
 - Use `org.a2aproject.sdk.util.Assert.checkNotNullParam()` in the compact constructor to validate required fields
