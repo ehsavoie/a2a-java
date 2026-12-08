@@ -82,10 +82,10 @@ jobs:
           # branch, so fork PRs cannot modify the allow-list.
           allow-unsafe-pr-checkout: true
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
           cache: maven
 

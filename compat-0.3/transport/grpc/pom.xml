@@ -17,6 +17,12 @@
     <name>Java SDK A2A Compat 0.3 Transport: gRPC</name>
     <description>Java SDK for the Agent2Agent Protocol (A2A) - gRPC</description>
 
+    <properties>
+        <!-- The tests extend server-conversion test classes built for Java 21 -->
+        <a2a.java.test.release>21</a2a.java.test.release>
+        <maven.test.skip>${a2a.skip.quarkus.tests}</maven.test.skip>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>${project.groupId}</groupId>
@@ -41,13 +47,6 @@
             <artifactId>a2a-java-sdk-compat-0.3-server-conversion</artifactId>
         </dependency>
         <dependency>
-            <groupId>${project.groupId}</groupId>
-            <artifactId>a2a-java-sdk-compat-0.3-server-conversion</artifactId>
-            <version>${project.version}</version>
-            <type>test-jar</type>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
             <groupId>com.google.protobuf</groupId>
             <artifactId>protobuf-java</artifactId>
         </dependency>
@@ -60,8 +59,8 @@
             <artifactId>grpc-stub</artifactId>
         </dependency>
         <dependency>
-            <groupId>jakarta.enterprise</groupId>
-            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <groupId>jakarta.cdi</groupId>
+            <artifactId>jakarta.cdi-api</artifactId>
         </dependency>
         <dependency>
             <groupId>jakarta.inject</groupId>
@@ -90,4 +89,22 @@
 
     </dependencies>
     
+    <profiles>
+        <profile>
+            <!-- The tests extend server-conversion test classes built for Java 21; older JDKs skip them. -->
+            <id>quarkus-tests</id>
+            <activation>
+                <jdk>[21,)</jdk>
+            </activation>
+            <dependencies>
+                <dependency>
+                    <groupId>${project.groupId}</groupId>
+                    <artifactId>a2a-java-sdk-compat-0.3-server-conversion</artifactId>
+                    <version>${project.version}</version>
+                    <type>test-jar</type>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+    </profiles>
 </project>

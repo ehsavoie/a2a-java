@@ -18,6 +18,8 @@
         <roq.version>2.1.6</roq.version>
         <roq.version>2.1.4</roq.version>
         <maven.compiler.release>21</maven.compiler.release>
+        <!-- Roq 2.1.x supports Quarkus 3; keep the site on it until Roq supports Quarkus 4. -->
+        <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
 

@@ -16,6 +16,11 @@
     <name>Java SDK A2A Compat 0.3 TCK Server</name>
     <description>Server example to use with the A2A TCK</description>
 
+    <properties>
+        <!-- Quarkus 4 requires Java 21 -->
+        <a2a.java.release>21</a2a.java.release>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>${project.groupId}</groupId>
@@ -39,8 +44,8 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>jakarta.enterprise</groupId>
-            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <groupId>jakarta.cdi</groupId>
+            <artifactId>jakarta.cdi-api</artifactId>
             <scope>provided</scope>
         </dependency>
         <dependency>

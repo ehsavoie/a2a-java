@@ -59,8 +59,8 @@
             <artifactId>a2a-java-sdk-reference-multiversion-rest</artifactId>
         </dependency>
         <dependency>
-            <groupId>jakarta.enterprise</groupId>
-            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <groupId>jakarta.cdi</groupId>
+            <artifactId>jakarta.cdi-api</artifactId>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -103,6 +103,8 @@
     </dependencies>
 
     <properties>
+        <!-- Quarkus 4 requires Java 21 -->
+        <a2a.java.release>21</a2a.java.release>
         <!--
           Single-source location of the canonical .proto files. The a2a-itk
           repository is fetched at the ref pinned by A2A_ITK_REVISION (see

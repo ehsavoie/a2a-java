@@ -159,6 +159,14 @@ quarkus.thread-pool.queue-size=100
 
 For other runtimes, consult your MicroProfile Context Propagation implementation documentation.
 
+### Sampling
+
+Quarkus 4 samples 10% of root spans by default in production (`parentbased_traceidratio` with a ratio of `0.1`), so most A2A request spans are dropped unless the incoming request carries a sampled trace context. To record every request, configure the sampler:
+
+```properties
+quarkus.otel.traces.sampler=parentbased_always_on
+```
+
 ### Span Attributes
 
 The following attributes are automatically added to spans (defined in `A2AObservabilityNames`):

@@ -49,5 +49,5 @@ Then implement an `AgentExecutor` and define an `AgentCard`. See the [Server Gui
 
 ## Requirements
 
-- Java 17+
+- Java 17+ for the client and server libraries, Java 21+ for the Quarkus reference servers
 - Maven 3.8+

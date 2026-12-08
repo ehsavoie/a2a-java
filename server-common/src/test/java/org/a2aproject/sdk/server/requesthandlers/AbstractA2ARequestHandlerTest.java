@@ -47,7 +47,6 @@ import org.a2aproject.sdk.spec.Task;
 import org.a2aproject.sdk.spec.TaskState;
 import org.a2aproject.sdk.spec.TaskStatus;
 import org.a2aproject.sdk.spec.TextPart;
-import io.quarkus.arc.profile.IfBuildProfile;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -196,7 +195,6 @@ public class AbstractA2ARequestHandlerTest {
     }
 
     @Dependent
-    @IfBuildProfile("test")
     protected static class TestHttpClient implements A2AHttpClient {
         public final List<StreamingEventKind> events = Collections.synchronizedList(new ArrayList<>());
         public volatile CountDownLatch latch;

@@ -18,6 +18,11 @@
     <name>A2A Java SDK :: Extras :: Multitenancy :: Tests :: Common</name>
     <description>Publishable shared test infrastructure (CDI producers + abstract test) for multitenancy integration tests</description>
 
+    <properties>
+        <!-- Quarkus 4 requires Java 21 -->
+        <a2a.java.release>21</a2a.java.release>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>${project.groupId}</groupId>
@@ -45,8 +50,8 @@
             <scope>provided</scope>
         </dependency>
         <dependency>
-            <groupId>jakarta.enterprise</groupId>
-            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <groupId>jakarta.cdi</groupId>
+            <artifactId>jakarta.cdi-api</artifactId>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -66,7 +71,7 @@
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit5</artifactId>
+            <artifactId>quarkus-junit</artifactId>
             <scope>provided</scope>
         </dependency>
         <dependency>

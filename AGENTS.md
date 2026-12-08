@@ -6,7 +6,7 @@ Java SDK for the [Agent2Agent (A2A) Protocol](https://a2a-protocol.org/). Multi-
 
 ## Build
 
-Requires Java 17+.
+Requires Java 21+ (Quarkus 4). The SDK libraries target Java 17; on JDK 17 only they are built, and the tests that run on Quarkus are skipped.
 Tests output is redirected to files by default.
 
 ```bash

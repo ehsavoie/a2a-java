@@ -234,8 +234,8 @@ mvn dependency:tree | grep vertx-web-client
 ### Version Compatibility
 
 - **Java**: 17+
-- **Vert.x**: 4.x (tested with 4.5.0+)
-- **Quarkus**: Any version using Vert.x 4.x
+- **Vert.x**: 4.5+ and 5.x (tested with 5.2)
+- **Quarkus**: 3.x and 4.x
 - **Jakarta EE**: 9.0+
 
 ## Android HTTP Client

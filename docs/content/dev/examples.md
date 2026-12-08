@@ -8,7 +8,7 @@ layout: page
 
 ## Prerequisites
 
-- Java 17 or higher
+- Java 21 or higher
 - Python 3.8 or higher
 - [uv](https://github.com/astral-sh/uv) (recommended Python package installer)
 - Git

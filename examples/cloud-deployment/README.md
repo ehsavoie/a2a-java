@@ -63,7 +63,7 @@ Note that the aim of this example is just to demonstrate how to set up a2a-java 
 - **Kind** (Kubernetes IN Docker) v0.20+
 - **kubectl** (v1.27+)
 - **Maven** (3.8+)
-- **Java** 17+
+- **Java** 21+
 - **Container runtime**: Docker or Podman
 
 ## Quick Start

@@ -17,6 +17,12 @@
     <name>Java SDK A2A Compat 0.3 Server Conversion</name>
     <description>Java SDK for the Agent2Agent Protocol (A2A) - 0.3 to 1.0 Type Conversion Layer</description>
 
+    <properties>
+        <!-- Tests run on Quarkus 4, which requires Java 21 -->
+        <a2a.java.test.release>21</a2a.java.test.release>
+        <maven.test.skip>${a2a.skip.quarkus.tests}</maven.test.skip>
+    </properties>
+
     <dependencies>
         <!-- 0.3 spec types (source) -->
         <dependency>
@@ -44,8 +50,8 @@
 
         <!-- CDI -->
         <dependency>
-            <groupId>jakarta.enterprise</groupId>
-            <artifactId>jakarta.enterprise.cdi-api</artifactId>
+            <groupId>jakarta.cdi</groupId>
+            <artifactId>jakarta.cdi-api</artifactId>
         </dependency>
         <dependency>
             <groupId>jakarta.inject</groupId>
@@ -80,11 +86,6 @@
             <artifactId>a2a-java-sdk-http-client-vertx</artifactId>
             <scope>test</scope>
         </dependency>
-        <dependency>
-            <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-vertx</artifactId>
-            <scope>test</scope>
-        </dependency>
 
         <!-- v0.3 client base -->
         <dependency>
@@ -116,25 +117,10 @@
         </dependency>
 
         <!-- Quarkus Arc for @IfBuildProfile -->
-        <dependency>
-            <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-arc</artifactId>
-            <scope>test</scope>
-        </dependency>
 
         <!-- Quarkus Security for TestIdentityProvider_v0_3 -->
-        <dependency>
-            <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-security</artifactId>
-            <scope>test</scope>
-        </dependency>
 
         <!-- Quarkus JUnit5 for AuthTestProfile_v0_3 (QuarkusTestProfile) -->
-        <dependency>
-            <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit5</artifactId>
-            <scope>test</scope>
-        </dependency>
 
         <!-- REST-assured for test utilities -->
         <dependency>
@@ -166,4 +152,35 @@
             </plugin>
         </plugins>
     </build>
+    <profiles>
+        <profile>
+            <!-- The tests run on Quarkus 4, which requires Java 21; older JDKs skip them. -->
+            <id>quarkus-tests</id>
+            <activation>
+                <jdk>[21,)</jdk>
+            </activation>
+            <dependencies>
+                <dependency>
+                    <groupId>io.quarkus</groupId>
+                    <artifactId>quarkus-vertx</artifactId>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>io.quarkus</groupId>
+                    <artifactId>quarkus-arc</artifactId>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>io.quarkus</groupId>
+                    <artifactId>quarkus-security</artifactId>
+                    <scope>test</scope>
+                </dependency>
+                <dependency>
+                    <groupId>io.quarkus</groupId>
+                    <artifactId>quarkus-junit</artifactId>
+                    <scope>test</scope>
+                </dependency>
+            </dependencies>
+        </profile>
+    </profiles>
 </project>

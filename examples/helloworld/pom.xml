@@ -17,6 +17,8 @@
     <name>Java SDK A2A Examples: Hello World</name>
 
     <properties>
+        <!-- Quarkus 4 requires Java 21 -->
+        <a2a.java.release>21</a2a.java.release>
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
     <description>Examples for the Java SDK for the Agent2Agent Protocol (A2A)</description>

@@ -9,7 +9,7 @@ For example, in order to save resources associated with streaming connections, y
 
 ## Prerequisites
 
-- Java 17 or higher
+- Java 21 or higher
 - Maven
 
 ## What It Does

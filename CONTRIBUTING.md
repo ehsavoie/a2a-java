@@ -45,7 +45,7 @@ It is recommended that you use a separate branch for every issue you work on. To
 ## Setting up your Developer Environment
 You will need:
 
-* Java 17+
+* Java 21+ (the SDK libraries target Java 17, the Quarkus modules Java 21)
 * Git
 * An IDE (e.g., IntelliJ IDEA, Eclipse, VSCode, etc.)
 

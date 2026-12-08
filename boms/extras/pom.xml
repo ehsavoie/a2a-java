@@ -129,6 +129,8 @@
                     <streamLogs>false</streamLogs>
                     <streamLogsOnFailures>true</streamLogsOnFailures>
                     <invokerPropertiesFile>invoker.properties</invokerPropertiesFile>
+                    <!-- The BOM includes modules built on Quarkus 4 (Java 21): older JDKs skip this check -->
+                    <skipInvocation>${a2a.skip.quarkus.tests}</skipInvocation>
                     <!-- Install test-utils module before running integration tests -->
                     <extraArtifacts>
                         <extraArtifact>org.a2aproject.sdk:a2a-java-bom-test-utils:${project.version}:jar</extraArtifact>

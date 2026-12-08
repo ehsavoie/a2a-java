@@ -58,7 +58,7 @@
         <sonatype-central-publishing-plugin.version>0.12.0</sonatype-central-publishing-plugin.version>
         <groovy.version>6.0.1</groovy.version>
         <gson.version>2.15.0</gson.version>
-        <jakarta.enterprise.cdi-api.version>4.1.0</jakarta.enterprise.cdi-api.version>
+        <jakarta.cdi-api.version>5.0.0</jakarta.cdi-api.version>
         <jakarta.inject.jakarta.inject-api.version>2.0.1</jakarta.inject.jakarta.inject-api.version>
         <jakarta.json-api.version>2.1.3</jakarta.json-api.version>
         <jakarta.ws.rs-api.version>3.1.0</jakarta.ws.rs-api.version>
@@ -75,7 +75,12 @@
         <protobuf-maven-plugin.version>5.1.13</protobuf-maven-plugin.version>
         <!-- Keep generation compatible with the protobuf runtime supplied by the WildFly gRPC feature pack. -->
         <protobuf-protoc.version>4.35.0</protobuf-protoc.version>
-        <quarkus.platform.version>3.40.1.2</quarkus.platform.version>
+        <quarkus.platform.version>4.0.1</quarkus.platform.version>
+        <!-- SDK libraries target Java 17; modules using Quarkus 4 (Java 21) override these. -->
+        <a2a.java.release>17</a2a.java.release>
+        <a2a.java.test.release>${a2a.java.release}</a2a.java.test.release>
+        <!-- Set on JDKs older than 21 by the java17 profile, for modules whose tests run on Quarkus. -->
+        <a2a.skip.quarkus.tests>false</a2a.skip.quarkus.tests>
         <rest-assured.version>6.3.0</rest-assured.version>
         <slf4j.version>2.0.20</slf4j.version>
         <logback.version>1.6.8</logback.version>
@@ -321,9 +326,9 @@
                 <version>${mutiny-zero.version}</version>
             </dependency>
             <dependency>
-                <groupId>jakarta.enterprise</groupId>
-                <artifactId>jakarta.enterprise.cdi-api</artifactId>
-                <version>${jakarta.enterprise.cdi-api.version}</version>
+                <groupId>jakarta.cdi</groupId>
+                <artifactId>jakarta.cdi-api</artifactId>
+                <version>${jakarta.cdi-api.version}</version>
             </dependency>
             <dependency>
                 <groupId>jakarta.inject</groupId>
@@ -449,9 +454,8 @@
                     <artifactId>maven-compiler-plugin</artifactId>
                     <version>${maven-compiler-plugin.version}</version>
                     <configuration>
-                        <source>17</source>
-                        <target>17</target>
-                        <release>17</release>
+                        <release>${a2a.java.release}</release>
+                        <testRelease>${a2a.java.test.release}</testRelease>
                         <encoding>UTF-8</encoding>
                         <fork>true</fork>
                         <compilerArgs combine.children="append">
@@ -719,14 +723,10 @@
         <module>client/transport/rest</module>
         <module>client/transport/spi</module>
         <module>common</module>
-        <module>examples/helloworld</module>
-        <module>examples/stream-lifecycle</module>
-        <module>examples/cloud-deployment/server</module>
         <module>extras/common</module>
         <module>extras/opentelemetry</module>
         <module>extras/task-store-database-jpa</module>
         <module>extras/push-notification-config-store-database-jpa</module>
-        <module>extras/queue-manager-replicated</module>
         <module>extras/http-client-vertx</module>
         <module>extras/http-client-android</module>
         <module>extras/http-client-cdi</module>
@@ -734,15 +734,10 @@
         <module>http-client</module>
         <module>jsonrpc-common</module>
         <module>integrations/microprofile-config</module>
-        <module>reference/common</module>
-        <module>reference/grpc</module>
-        <module>reference/jsonrpc</module>
-        <module>reference/rest</module>
         <module>server-common</module>
         <module>spec</module>
         <module>spec-grpc</module>
         <module>test-utils-docker</module>
-        <module>tests/server-common</module>
         <module>transport/jsonrpc</module>
         <module>transport/grpc</module>
         <module>transport/rest</module>
@@ -758,41 +753,75 @@
         <!-- A2A Protocol v0.3 backward compatibility layer -->
         <module>compat-0.3</module>
 
-        <!-- Multiversion reference modules (depend on both v1.0 and v0.3) -->
-        <module>reference/multiversion-jsonrpc</module>
-        <module>reference/multiversion-rest</module>
-
-        <!-- Multitenancy reusable test support (published) -->
-        <module>extras/multitenancy/tests/test-common</module>
-
-        <!-- Multitenancy REST integration tests -->
-        <module>extras/multitenancy/tests/rest</module>
-
-        <!-- Multitenancy JSON-RPC integration tests (no REST transport on classpath) -->
-        <module>extras/multitenancy/tests/jsonrpc</module>
-
-        <!-- Multitenancy gRPC integration tests -->
-        <module>extras/multitenancy/tests/grpc</module>
-
         <!-- Multitenancy router unit tests (Weld SE, no Quarkus) -->
         <module>extras/multitenancy/tests/router-unit</module>
 
-        <!-- Multi-version test modules -->
-        <module>tests/multiversion/jsonrpc</module>
-        <module>tests/multiversion/rest</module>
-        <module>tests/multiversion/grpc</module>
-
         <!-- BOMs - build order automatically determined by reactor based on dependencies -->
         <module>boms/extras</module>
-        <module>boms/reference</module>
         <module>boms/sdk</module>
-
-        <!-- TCK -->
-        <module>tck</module>
-
     </modules>
 
     <profiles>
+        <profile>
+            <!--
+                Modules built on Quarkus 4, which requires Java 21. Older JDKs build only the SDK libraries.
+            -->
+            <id>quarkus-modules</id>
+            <activation>
+                <jdk>[21,)</jdk>
+            </activation>
+            <modules>
+                <!-- Examples -->
+                <module>examples/helloworld</module>
+                <module>examples/stream-lifecycle</module>
+                <module>examples/cloud-deployment/server</module>
+
+                <module>extras/queue-manager-replicated</module>
+
+                <!-- Reference servers -->
+                <module>reference/common</module>
+                <module>reference/grpc</module>
+                <module>reference/jsonrpc</module>
+                <module>reference/rest</module>
+                <module>tests/server-common</module>
+
+                <!-- Multiversion reference modules (depend on both v1.0 and v0.3) -->
+                <module>reference/multiversion-jsonrpc</module>
+                <module>reference/multiversion-rest</module>
+
+                <!-- Multitenancy reusable test support (published) -->
+                <module>extras/multitenancy/tests/test-common</module>
+
+                <!-- Multitenancy REST integration tests -->
+                <module>extras/multitenancy/tests/rest</module>
+
+                <!-- Multitenancy JSON-RPC integration tests (no REST transport on classpath) -->
+                <module>extras/multitenancy/tests/jsonrpc</module>
+
+                <!-- Multitenancy gRPC integration tests -->
+                <module>extras/multitenancy/tests/grpc</module>
+
+                <!-- Multi-version test modules -->
+                <module>tests/multiversion/jsonrpc</module>
+                <module>tests/multiversion/rest</module>
+                <module>tests/multiversion/grpc</module>
+
+                <module>boms/reference</module>
+
+                <!-- TCK -->
+                <module>tck</module>
+            </modules>
+        </profile>
+        <profile>
+            <!-- Skips the tests of Java 17 modules whose tests run on Quarkus 4. -->
+            <id>java17</id>
+            <activation>
+                <jdk>[17,21)</jdk>
+            </activation>
+            <properties>
+                <a2a.skip.quarkus.tests>true</a2a.skip.quarkus.tests>
+            </properties>
+        </profile>
         <profile>
             <!--
                 This profile generates the required sources and javadoc in order to be able to deploy.

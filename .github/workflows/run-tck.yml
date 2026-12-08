@@ -34,7 +34,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java-version: [17]
+        java-version: [21]
         profile: ['', 'multi-version']
     steps:
       - name: Checkout a2a-java
@@ -130,7 +130,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        java-version: [17]
+        java-version: [21]
         profile: ['', 'multi-version']
     steps:
       - name: Checkout a2a-java

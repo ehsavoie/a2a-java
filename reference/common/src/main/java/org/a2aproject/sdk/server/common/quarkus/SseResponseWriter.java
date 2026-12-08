@@ -104,7 +104,6 @@ public final class SseResponseWriter {
                     headers.set("Cache-Control", "no-cache");
                     headers.set("X-Accel-Buffering", "no");  // disables nginx proxy buffering
                     response.setChunked(true);
-                    response.setWriteQueueMaxSize(1);  // Vert.x default buffering breaks SSE flushing
 
                     // Merge kickstart comment into first event to avoid an orphaned async write
                     // that could race with the error callback of the data write.

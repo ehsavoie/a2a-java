@@ -35,7 +35,18 @@
         <module>client-propagation</module>
         <module>client</module>
         <module>server</module>
-        <module>integration-tests</module>
     </modules>
 
+    <profiles>
+        <profile>
+            <!-- Built on Quarkus 4, which requires Java 21. -->
+            <id>quarkus-modules</id>
+            <activation>
+                <jdk>[21,)</jdk>
+            </activation>
+            <modules>
+                <module>integration-tests</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>

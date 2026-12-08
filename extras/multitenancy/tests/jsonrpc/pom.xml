@@ -19,6 +19,8 @@
     <description>Multitenancy integration tests for the JSON-RPC transport (no REST on classpath)</description>
 
     <properties>
+        <!-- Quarkus 4 requires Java 21 -->
+        <a2a.java.release>21</a2a.java.release>
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
 
@@ -55,7 +57,7 @@
         </dependency>
         <dependency>
             <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit5</artifactId>
+            <artifactId>quarkus-junit</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>

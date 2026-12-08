@@ -34,7 +34,7 @@ Full documentation is available at **[a2aproject.github.io/a2a-java](https://a2a
 
 ## Quick Start
 
-Requires Java 17+.
+The client and server libraries require Java 17+; the Quarkus reference servers require Java 21+.
 
 Add the A2A Java SDK reference server for JSON-RPC to your Maven project:
 

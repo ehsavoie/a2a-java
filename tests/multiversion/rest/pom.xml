@@ -18,6 +18,8 @@
     <description>Tests for multi-version v1.0/v0.3 REST deployment</description>
 
     <properties>
+        <!-- Quarkus 4 requires Java 21 -->
+        <a2a.java.release>21</a2a.java.release>
         <maven.deploy.skip>true</maven.deploy.skip>
     </properties>
 
@@ -87,7 +89,7 @@
         <!-- Quarkus test -->
         <dependency>
             <groupId>io.quarkus</groupId>
-            <artifactId>quarkus-junit5</artifactId>
+            <artifactId>quarkus-junit</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
